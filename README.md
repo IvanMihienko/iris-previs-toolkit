@@ -4,9 +4,9 @@
 
 Iris Previs Toolkit is a Blender add-on for fast, editable camera previs. It creates a separate portrait stage with a simple mannequin, depth markers and a free camera. You can frame by hand, save two camera poses, and build a camera move from them as ordinary Blender keyframes.
 
-[Install guide](#quick-start) · [Camera moves](#camera-move-previews) · [Controls](#camera-controls) · [Download v0.1.0](https://github.com/IvanMihienko/iris-previs-toolkit/releases/tag/v0.1.0)
+[Install guide](#quick-start) · [Camera moves](#camera-move-previews) · [Controls](#camera-controls) · [Download v0.2.0](https://github.com/IvanMihienko/iris-previs-toolkit/releases/tag/v0.2.0)
 
-![Motion overview: twelve camera moves rendered from the same Blender previs scene](docs/assets/motion-previews/motion-overview.png)
+![Motion overview: twenty-two camera moves rendered from the same Blender previs scene](docs/assets/motion-previews/motion-overview.png)
 
 *The previews below are short looping renders from Blender 5.3.1. Each shows nine samples across a one-second move. They are examples of the motion presets, not a finished shot or a render-quality benchmark.*
 
@@ -16,7 +16,7 @@ Iris Previs Toolkit is a Blender add-on for fast, editable camera previs. It cre
 - Gives you a free camera you can steer in camera view using Blender’s **Camera to View** control.
 - Saves and restores camera poses **A** and **B**, including position, rotation, lens and focus.
 - Builds editable, Blender-native camera animation across a chosen frame range.
-- Includes twelve deterministic camera-move presets and three easing choices.
+- Includes twenty-two deterministic camera-move presets and three easing choices.
 - Keeps rendering an explicit, separate action. Creating the stage does not render anything.
 
 ## Camera move previews
@@ -35,12 +35,22 @@ Iris Previs Toolkit is a Blender add-on for fast, editable camera previs. It cre
 | **Dolly Zoom** | ![Dolly Zoom](docs/assets/motion-previews/vertigo.gif) | Camera travels while focal length changes to hold subject scale and shift perspective. |
 | **Rack Focus** | ![Rack Focus](docs/assets/motion-previews/rack.gif) | Focus moves from a foreground mark to the subject. |
 | **Diagonal Out** | ![Diagonal Out](docs/assets/motion-previews/diagonal.gif) | Camera retreats and slides sideways while keeping the subject framed. |
+| **Spiral Push** | ![Spiral Push](docs/assets/motion-previews/spiral.gif) | Pushes in while orbiting and rising around the subject. |
+| **Orbit Rise** | ![Orbit Rise](docs/assets/motion-previews/orbit_rise.gif) | Combines a circular orbit with a vertical climb. |
+| **Arc and Tilt** | ![Arc and Tilt](docs/assets/motion-previews/arc_tilt.gif) | Arcs around the subject while rolling the horizon. |
+| **Pass By** | ![Pass By](docs/assets/motion-previews/pass_by.gif) | Crosses laterally and reveals the space beyond the subject. |
+| **Zigzag** | ![Zigzag](docs/assets/motion-previews/zigzag.gif) | Weaves side to side while advancing. |
+| **Reveal** | ![Reveal](docs/assets/motion-previews/reveal.gif) | Starts low and occluded, then rises into the main framing. |
+| **Cut to Face** | ![Cut to Face](docs/assets/motion-previews/face_cut.gif) | Makes a hard editorial cut to a close framing. |
+| **Whip Pan** | ![Whip Pan](docs/assets/motion-previews/whip_pan.gif) | Whips across the frame and settles. |
+| **Insert Shot** | ![Insert Shot](docs/assets/motion-previews/insert.gif) | Snaps into a tight detail framing and changes focal length. |
+| **Push Orbit** | ![Push Orbit](docs/assets/motion-previews/push_orbit.gif) | Combines a forward push with a short orbit. |
 
 The examples use the same stage and start pose to make the camera changes easier to compare. The Rack Focus preview adds a visible foreground marker so the focus transition can be seen. A still image cannot show direction or timing, so the animated previews are the useful comparison.
 
 ## Quick start
 
-1. Download **[iris_previs-0.1.0.zip](https://github.com/IvanMihienko/iris-previs-toolkit/releases/download/v0.1.0/iris_previs-0.1.0.zip)** from the release.
+1. Download **[iris_previs-0.2.0.zip](https://github.com/IvanMihienko/iris-previs-toolkit/releases/download/v0.2.0/iris_previs-0.2.0.zip)** from the release.
 2. In Blender 5.3+, open **Edit → Preferences → Get Extensions**.
 3. Open the menu in the Extensions panel, choose **Install from Disk**, and select the ZIP.
 4. Enable **Iris Previs Toolkit**.
@@ -103,7 +113,7 @@ Run the Blender smoke check from the repository root:
   --python-exit-code 1 --python tests/blender_smoke.py
 ```
 
-It checks isolated scene creation, A/B capture and restore, editable camera animation, and all twelve motion samplers. It does not render.
+It checks isolated scene creation, A/B capture and restore, editable camera animation, and all twenty-two motion samplers. It does not render.
 
 To regenerate the README previews:
 
@@ -118,4 +128,4 @@ The first script renders nine frames for each move. The second packages those fr
 
 ## Project status
 
-**v0.1.0** is the first usable camera-blocking build. The current release provides a simple stage, manual camera control, A/B camera poses and the twelve camera-move presets above. The README previews are illustrative one-second examples from that stage.
+**v0.2.0** is the first usable camera-blocking build. The current release provides a simple stage, manual camera control, A/B camera poses and the twenty-two camera-move presets above. The README previews are illustrative one-second examples from that stage.

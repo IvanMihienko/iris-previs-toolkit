@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "iris_previs"
-version = "0.1.0"
+version = "0.2.0"
 name = "Iris Previs Toolkit"
 tagline = "Block camera moves on new takes without touching the source"
 maintainer = "IvanMihienko"

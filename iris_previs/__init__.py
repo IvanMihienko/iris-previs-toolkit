@@ -3,7 +3,7 @@
 bl_info = {
     "name": "Iris Previs Toolkit",
     "author": "IvanMihienko",
-    "version": (0, 1, 0),
+    "version": (0, 2, 0),
     "blender": (5, 3, 0),
     "location": "View3D > Sidebar > Iris",
     "description": "Block camera moves on isolated, editable takes",
@@ -327,7 +327,7 @@ def animate_take(context):
                           mark, distance=props.travel, side=props.side, angle=props.angle,
                           strength=props.strength, track=mark, near=near)
             pose = Pose(pose.position, pose.rotation,
-                        a.lens + (b.lens-a.lens)*progress if props.move not in {'ZOOM','VERTIGO'} else pose.lens,
+                        a.lens + (b.lens-a.lens)*progress if props.move not in {'ZOOM','VERTIGO','FACE_CUT','INSERT'} else pose.lens,
                         pose.focus if props.move == 'RACK' else a.focus+(b.focus-a.focus)*progress,
                         a.fstop+(b.fstop-a.fstop)*progress,
                         a.shift_x+(b.shift_x-a.shift_x)*progress,
@@ -461,9 +461,9 @@ class IRIS_PT_main(bpy.types.Panel):
         layout.prop(props, "start_frame")
         layout.prop(props, "end_frame")
         layout.prop(props, "travel")
-        if props.move in {'ORBIT','FPV'}: layout.prop(props, "angle" if props.move=='ORBIT' else "strength")
-        if props.move in {'TRUCK','CRANE','DIAGONAL','FPV'}: layout.prop(props,"side")
-        if props.move in {'HAND','FPV'} and props.move != 'FPV': layout.prop(props,"strength")
+        if props.move in {'ORBIT','FPV','SPIRAL','ORBIT_RISE','ARC_TILT','PUSH_ORBIT'}: layout.prop(props, "angle" if props.move != 'FPV' else "strength")
+        if props.move in {'TRUCK','CRANE','DIAGONAL','FPV','SPIRAL','ORBIT_RISE','PASS_BY','ZIGZAG','REVEAL','WHIP_PAN','PUSH_ORBIT'}: layout.prop(props,"side")
+        if props.move in {'HAND','FPV','ARC_TILT','WHIP_PAN'}: layout.prop(props,"strength")
         if props.move == 'RACK': layout.prop(props,"foreground")
         layout.operator("iris.apply_move", icon='FORWARD')
         layout.separator()

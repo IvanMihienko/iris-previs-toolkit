@@ -19,6 +19,16 @@ MOVES = (
     ('VERTIGO', '10  Dolly Zoom', 'Move closer while widening the lens to hold scale'),
     ('RACK', '11  Rack Focus', 'Shift the focal plane from a foreground mark to the subject'),
     ('DIAGONAL', '12  Diagonal Out', 'Retreat sideways with a through-cut finish'),
+    ('SPIRAL', '13  Spiral Push', 'Advance on a rising spiral around the subject'),
+    ('ORBIT_RISE', '14  Orbit Rise', 'Orbit while climbing through the shot'),
+    ('ARC_TILT', '15  Arc and Tilt', 'Arc sideways with a controlled horizon roll'),
+    ('PASS_BY', '16  Pass By', 'Cross the subject and reveal the space beyond'),
+    ('ZIGZAG', '17  Zigzag', 'Weave laterally while advancing toward the subject'),
+    ('REVEAL', '18  Reveal', 'Rise from a low occluded angle into the main framing'),
+    ('FACE_CUT', '19  Cut to Face', 'Hard cut from the wide setup to a close face framing'),
+    ('WHIP_PAN', '20  Whip Pan', 'Fast pan across the frame with a settle'),
+    ('INSERT', '21  Insert Shot', 'Snap to a tight detail framing, then hold'),
+    ('PUSH_ORBIT', '22  Push Orbit', 'Combine a forward push with a short orbit'),
 )
 EASINGS = (
     ('LINEAR', 'Linear', 'Constant progress'),
@@ -131,6 +141,54 @@ def sample(base, kind, u, seconds, mark, *, distance=1.2, side=0.65,
             raise ValueError('Near mark must be in front of the camera and closer than the subject')
         # Pull smoothly in optical power, not in linear metres.
         focus = 1.0 / ((1 - u) / first + u / depth)
+    elif kind == 'SPIRAL':
+        turn = Quaternion(AXIS, radians(angle) * u)
+        eye = mark + turn @ (eye - mark) + front * travel + up * (side * u)
+        rot = (mark - eye).rotation_difference(base.forward) @ base.rotation
+    elif kind == 'ORBIT_RISE':
+        turn = Quaternion(AXIS, radians(angle) * u)
+        eye = mark + turn @ (eye - mark) + up * (side * u)
+        rot = (mark - eye).rotation_difference(base.forward) @ base.rotation
+    elif kind == 'ARC_TILT':
+        turn = Quaternion(AXIS, radians(angle) * u)
+        eye = mark + turn @ (eye - mark)
+        rot = (mark - eye).rotation_difference(base.forward) @ base.rotation
+        rot = rot @ Quaternion(base.forward, radians(18) * sin(tau * u) * strength)
+    elif kind == 'PASS_BY':
+        eye = eye + right * (side * 2.0 * sin(3.141592653589793 * u)) - front * (distance * 0.25 * u)
+        line = mark - eye
+        rot = (mark - base.position).rotation_difference(line) @ base.rotation
+    elif kind == 'ZIGZAG':
+        eye = eye + right * (side * sin(3 * 3.141592653589793 * u)) + front * travel
+        line = mark - eye
+        rot = (mark - base.position).rotation_difference(line) @ base.rotation
+    elif kind == 'REVEAL':
+        eye = eye + up * (side * (1 - u)) - front * (distance * 0.35 * (1 - u))
+        line = mark - eye
+        rot = (mark - base.position).rotation_difference(line) @ base.rotation
+    elif kind == 'FACE_CUT':
+        # Deliberate discontinuity at the midpoint: this is an editorial cut, not a move.
+        if u < 0.5:
+            return replace(base, focus=base.focus).checked()
+        close = min(depth * 0.55, max(0.05, distance))
+        eye = base.position + front * close
+        line = mark - eye
+        rot = (mark - base.position).rotation_difference(line) @ base.rotation
+        mm = max(base.lens, base.lens * 1.35)
+    elif kind == 'WHIP_PAN':
+        turn = Quaternion(up, radians(95) * sin(3.141592653589793 * u) * strength)
+        rot = turn @ base.rotation
+        eye = eye + right * (side * 0.18 * sin(3.141592653589793 * u))
+    elif kind == 'INSERT':
+        close = min(depth * 0.62, max(0.05, distance))
+        eye = base.position + front * close
+        line = mark - eye
+        rot = (mark - base.position).rotation_difference(line) @ base.rotation
+        mm = base.lens * (1.0 + 0.75 * u)
+    elif kind == 'PUSH_ORBIT':
+        turn = Quaternion(AXIS, radians(angle * 0.55) * u)
+        eye = mark + turn @ (eye - mark) + front * travel
+        rot = (mark - eye).rotation_difference(base.forward) @ base.rotation
     else:
         raise ValueError('Unknown camera move')
     return replace(base, position=eye, rotation=rot.normalized(), lens=mm, focus=focus).checked()

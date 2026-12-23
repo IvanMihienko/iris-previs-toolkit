@@ -45,6 +45,7 @@ for kind, _label, _description in MOVES:
     kwargs={'distance':0.45,'side':0.22,'angle':25,'strength':0.5,'track':mark,'near':near}
     pose=sample(base,kind,0.5,0.75,mark,**kwargs)
     assert pose.position.length > 0 and pose.lens > 0 and pose.focus > 0, kind
+assert len(MOVES) == 22
 print('PASS motion-library',len(MOVES),'moves')
 # Save and reopen in isolated Blender profile, without a render.
 out=Path.cwd()/'examples'/'iris_previs_camera_take.blend'
