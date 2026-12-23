@@ -1,0 +1,14 @@
+schema_version = "1.0.0"
+id = "iris_previs"
+version = "0.1.0"
+name = "Iris Previs Toolkit"
+tagline = "Block camera moves on new takes without touching the source"
+maintainer = "IvanMihienko"
+type = "add-on"
+website = "https://github.com/IvanMihienko/iris-previs-toolkit"
+tags = ["Camera", "Animation"]
+blender_version_min = "5.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+
+[build]
+paths_exclude_pattern = ["__pycache__/", "*.pyc", ".*", "*.blend*", "*.zip"]
